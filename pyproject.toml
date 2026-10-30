@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "research-review-agent"
-version = "1.0.0.dev7"
+version = "1.0.0"
 description = "A case-neutral, evidence-grounded research review workflow controller."
 readme = "README.md"
 license = {file = "LICENSE"}

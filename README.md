@@ -18,35 +18,90 @@ Research Review 将研究方案、文献检索与筛选、全文阅读、证据�
 
 需要支持插件与 Skills 的 Codex、Python 3.11 或更高版本，以及首次安装依赖所需的网络连接。PDF 的图表和页面视觉核对还需要可用的 PDF 查看或渲染工具。当前版本主要在 macOS 上验证，Windows 和 Linux 尚未完成兼容性验收。
 
-### 从 GitHub 安装
+### 安装插件
 
-仓库当前为私有仓库，安装者需要拥有访问权限，并先配置好 GitHub 的 Git 认证。
+当前通过私有 GitHub 插件来源分发，安装者需要仓库访问权限，并已配置 GitHub 的 Git 认证。
 
-在终端中添加插件来源：
+1. 在终端添加插件来源：
 
-```bash
-codex plugin marketplace add doublegou/research-review --ref v1.0.0-dev.7
-```
+   ```bash
+   codex plugin marketplace add doublegou/research-review
+   ```
 
-然后打开 Codex 的插件目录，选择 `research-review` 来源，安装 **Research Review**。安装后新建聊天；如果插件尚未出现，重启应用再打开插件目录。
+2. 打开 Codex 桌面端的**插件目录**，选择 `research-review` 来源，找到 **Research Review** 并安装。
+3. 安装后新建聊天。如果来源或插件未显示，重启应用后再打开插件目录。
 
-也可以从 [Releases](https://github.com/doublegou/research-review/releases) 下载 `research-review-1.0.0-dev.7.zip`，解压后添加本地来源：
+使用 Codex CLI 时，可输入 `/plugins` 打开插件管理界面。添加来源与安装插件是两个步骤：运行上面的命令后，还需要在插件目录中完成安装。
+
+这是 OpenAI 支持的仓库插件分发方式，参见[官方插件打包与安装说明](https://developers.openai.com/plugins/build/plugins)。
+
+### 下载 ZIP 安装
+
+也可以从 [Releases](https://github.com/doublegou/research-review/releases/latest) 下载 `research-review-1.0.0.zip`，解压后添加本地来源：
 
 ```bash
 codex plugin marketplace add /absolute/path/to/research-review
 ```
 
-这里的路径应指向解压后的 `research-review` 文件夹。安装方式参考 [OpenAI 官方插件文档](https://developers.openai.com/plugins/build/plugins)。
+这里的路径指向解压后的 `research-review` 文件夹。然后在插件目录中选择该来源并安装，步骤与上面相同。
 
-### 首次使用
+## 首次使用
 
-在 Codex 中输入：
+### 1. 打开研究目录
 
-> 使用 Research Review，检查插件并完成首次运行环境配置。
+新建一个空文件夹，在 Codex 中打开它，并新建聊天。已有研究则打开原来的研究目录。研究文件夹应与插件安装目录分开。
 
-Codex 会使用插件自带的安装脚本，创建独立的 Python 运行环境。此步骤只安装工具依赖，不执行文献检索。五个 Skills 随完整插件一起安装，无需逐个配置。
+### 2. 选择调用方式
 
-插件使用当前 Codex 提供的模型能力，无需另外配置 OpenAI API Key。文献来源可能有独立的访问权限、配额或 API Key 要求；只需配置实际使用的来源。
+可以选择以下任一种方式。输入符号后，**从候选列表中选中对应插件或 Skill**；下方示例中的名称用于说明应选择哪个条目。
+
+#### 用 `@` 选择插件
+
+在支持 `@` 插件选择的桌面端输入框中，输入 `@`，搜索 **Research Review** 或 `research-review`，从候选列表中选择插件，再描述你的任务：
+
+> @Research Review 检查插件并完成首次运行环境配置，然后帮我制定一项文献综述的研究方案。
+
+如果列表展示的是插件内的 Skills，也可以直接选择 `research-review` 作为完整工作流入口。`@` 的选择方式见[官方插件使用说明](https://learn.chatgpt.com/docs/plugins)。
+
+#### 用 `$` 选择 Skill
+
+在支持 Skill 选择的 Codex 界面中输入 `$`，选择 `research-review`。Codex CLI 和 IDE 扩展也可以用 `/skills` 查看可用 Skills。
+
+> $research-review 检查运行环境，先和我确认研究问题与范围，再开始检索。
+
+需要完成特定工作时，可以选择对应的 Skill：
+
+| Skill | 适合的任务 | 请求示例 |
+| --- | --- | --- |
+| `$research-review` | 启动研究、查看进度、恢复项目 | 读取这个项目的记录，告诉我下一步做什么。 |
+| `$review-literature` | 检索、引用扩展、全文获取与筛选 | 根据已确认的方案检索文献，整理待审阅的筛选结果。 |
+| `$review-evidence` | 全文阅读、笔记与证据提取 | 阅读已纳入的论文，把发现关联到原文位置。 |
+| `$review-synthesis` | 跨研究比较、观点与研究缺口 | 比较已审阅证据的分歧，整理能支持的结论与限制。 |
+| `$review-writing` | 大纲、正文、引文核对与独立审计 | 根据已审阅观点拟定大纲，再按章节推进写作。 |
+
+部分客户端会在候选项中同时显示插件名和 Skill 名，以列表中的实际条目为准。无需手动串联五个 Skills；完整工作流入口会按项目进度引导下一步。选择某一步也不会跳过尚未完成的研究方案或审核。
+
+Skill 的显式调用与自动匹配方式参见[官方 Skills 说明](https://learn.chatgpt.com/docs/build-skills)。
+
+#### 直接使用自然语言
+
+插件已安装并加载后，也可以直接输入：
+
+> 使用 Research Review，检查当前项目，帮我开始一项文献综述。
+
+Codex 可以根据任务匹配已安装的 Skill。希望明确指定插件，或没有匹配到预期流程时，使用 `@` 或 `$` 选择。
+
+### 3. 完成环境检查并描述研究问题
+
+首次使用时，Codex 会检查工具环境，并在需要时使用插件自带脚本安装依赖。环境检查会确认工具是否可用，不执行文献检索。看到准备就绪后，描述你的研究问题、已有材料及期望成果即可。
+
+例如：
+
+> 我想研究远程办公与员工工作满意度的关系，主要关注近十年的英文实证研究。先帮我明确研究问题、纳入范围和检索方案，等我审阅后再开始检索。
+
+插件使用当前 Codex 提供的模型能力，无需另外配置 OpenAI API Key。文献来源可能有独立的访问权限、配额或 API Key 要求，只需配置实际使用的来源。
+
+如果候选列表找不到插件或 Skill，先确认插件已安装并启用，再新建聊天或重启应用。此插件需要本地文件与 Python 执行环境，请在能访问研究目录的本地 Codex 聊天中使用。
 
 ## 开始一项研究
 
