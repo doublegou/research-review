@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "research-review",
+  "version": "1.0.0-dev.7",
+  "description": "A source-grounded literature review workflow in Codex: plan, discover, read, synthesize, write and audit."
+}
