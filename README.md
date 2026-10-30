@@ -25,7 +25,7 @@ Research Review 将研究方案、文献检索与筛选、全文阅读、证据�
 1. 在终端添加插件来源：
 
    ```bash
-   codex plugin marketplace add doublegou/research-review
+   codex plugin marketplace add triplemengpaper/research-review
    ```
 
 2. 打开 Codex 桌面端的**插件目录**，选择 `research-review` 来源，找到 **Research Review** 并安装。
@@ -37,7 +37,7 @@ Research Review 将研究方案、文献检索与筛选、全文阅读、证据�
 
 ### 下载 ZIP 安装
 
-也可以从 [Releases](https://github.com/doublegou/research-review/releases/latest) 下载 `research-review-1.0.0.zip`，解压后添加本地来源：
+也可以从 [Releases](https://github.com/triplemengpaper/research-review/releases/latest) 下载 `research-review-1.0.0.zip`，解压后添加本地来源：
 
 ```bash
 codex plugin marketplace add /absolute/path/to/research-review
